@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://kit.fontawesome.com https://gc.zgo.at;
+                   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
+                   font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+                   img-src 'self' data: https://odinguard.goatcounter.com;
+                   connect-src 'self' https://cdn.tailwindcss.com https://odinguard.goatcounter.com;
+                   frame-src https://odinguard.goatcounter.com;
+                   frame-ancestors 'none';
+                   base-uri 'self';
+                   form-action 'self'">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odin Pulse — OdinGuard</title>
+    <meta name="description" content="Odin Pulse: live fraude-informatie en dagelijkse leerpatronen, volledig on-device.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g"
+          crossorigin="anonymous">
+    <script data-goatcounter="https://odinguard.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        sg: {
+                            bg: '#0B0E14',
+                            card: '#1A1E2C',
+                            panel: '#1A1E2C',
+                            border: '#1a2744',
+                            cyan: '#00d2ff',
+                            gold: '#F5A623',
+                            muted: '#64748b',
+                            text: '#94a3b8',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: #0B0E14;
+            color: #FFFFFF;
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0;
+        }
+
+        h1, h2, h3, h4 {
+            color: #FFFFFF;
+        }
+
+        .accent {
+            color: #F5A623;
+        }
+
+        .grid-bg {
+            background-color: #0B0E14;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+
+        .hero-glow {
+            background-color: #0B0E14;
+            background-image: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(245, 166, 35, 0.08) 0%, transparent 70%);
+        }
+
+        .card-glow {
+            background-color: #1A1E2C;
+            border: 1px solid rgba(26, 39, 68, 0.8);
+            background: linear-gradient(145deg, rgba(26, 30, 44, 0.98) 0%, rgba(11, 14, 20, 0.98) 100%);
+        }
+
+        .card-gold {
+            background: linear-gradient(145deg, rgba(26, 30, 44, 0.98) 0%, rgba(20, 16, 8, 0.95) 100%);
+            border: 1px solid rgba(245, 166, 35, 0.35);
+            box-shadow: 0 0 40px -10px rgba(245, 166, 35, 0.12);
+        }
+
+        .btn-gold {
+            background-color: #F5A623;
+            color: #000000;
+            box-shadow: 0 0 24px rgba(245, 166, 35, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .btn-gold:hover {
+            box-shadow: 0 0 32px rgba(245, 166, 35, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-gold {
+            border: 1px solid rgba(245, 166, 35, 0.45);
+            color: #F5A623;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-gold:hover {
+            background: rgba(245, 166, 35, 0.1);
+        }
+
+        .badge-nieuw {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.15rem 0.5rem;
+            border-radius: 9999px;
+            background: rgba(245, 166, 35, 0.15);
+            border: 1px solid rgba(245, 166, 35, 0.45);
+            color: #F5A623;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .icon-box {
+            background: rgba(245, 166, 35, 0.08);
+            border: 1px solid rgba(245, 166, 35, 0.2);
+        }
+
+        .nav-link {
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover { color: #fff; }
+
+        .nav-link-active {
+            color: #F5A623;
+        }
+
+        .source-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            background: rgba(245, 166, 35, 0.08);
+            border: 1px solid rgba(245, 166, 35, 0.25);
+            color: #F5A623;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .touch-target { min-height: 44px; min-width: 44px; }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden grid-bg hero-glow">
+
+    <nav class="fixed top-0 inset-x-0 z-50 bg-[#0B0E14]/90 backdrop-blur-xl border-b border-sg-border/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2.5 shrink-0">
+                <svg class="w-7 h-7 text-sg-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M12 2L4 6v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V6l-8-4z"/>
+                    <circle cx="12" cy="11" r="3" fill="currentColor" stroke="none" opacity="0.6"/>
+                </svg>
+                <span class="font-bold text-lg tracking-tight text-white">OdinGuard</span>
+                <span class="badge-nieuw hidden sm:inline-flex">Nieuw!</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm text-sg-text">
+                <a href="/#functies" class="nav-link">Functies</a>
+                <a href="threat-radar.html" class="nav-link">Threat Radar</a>
+                <a href="pulse.html" class="nav-link nav-link-active" aria-current="page">Odin Pulse</a>
+                <a href="/#privacy" class="nav-link">Privacy</a>
+            </div>
+
+            <div class="hidden md:flex items-center gap-2.5 shrink-0">
+                <a href="/" class="btn-outline-gold inline-flex items-center gap-1.5 font-semibold text-sm px-4 py-2 rounded-full">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Homepage
+                </a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-sg-text -mr-1" aria-label="Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden border-t border-sg-border/40 bg-[#0B0E14]/95 backdrop-blur-xl">
+            <div class="px-4 sm:px-6 py-3 flex flex-col gap-1 text-sm text-sg-text">
+                <a href="/#functies" class="py-3 min-h-[44px] flex items-center">Functies</a>
+                <a href="threat-radar.html" class="py-3 min-h-[44px] flex items-center">Threat Radar</a>
+                <a href="pulse.html" class="py-3 min-h-[44px] flex items-center accent font-semibold" aria-current="page">Odin Pulse</a>
+                <a href="/#privacy" class="py-3 min-h-[44px] flex items-center">Privacy</a>
+                <a href="/" class="py-3 min-h-[44px] flex items-center">← Terug naar homepage</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-12 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+            <header class="text-center mb-8 sm:mb-10">
+                <p class="text-[#F5A623] text-xs font-semibold tracking-[0.2em] uppercase mb-3">OdinGuard</p>
+                <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-3 leading-tight">Odin Pulse</h1>
+                <p class="text-sg-text text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+                    Live fraude-informatie en dagelijkse leerpatronen, volledig on-device.
+                </p>
+            </header>
+
+            <section class="card-gold rounded-2xl p-5 sm:p-8 mb-4 sm:mb-6">
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-3">Wat is Odin Pulse?</h2>
+                <p class="text-sg-text text-sm sm:text-base leading-relaxed">
+                    Overzicht in de app met actuele fraude-informatie uit Benelux- en EU-bronnen. Alles blijft lokaal.
+                </p>
+            </section>
+
+            <section class="card-glow rounded-2xl p-5 sm:p-8 mb-4 sm:mb-6">
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-4">Wat je ziet in de carrousel</h2>
+                <ul class="space-y-3 text-sm sm:text-base text-sg-text leading-relaxed">
+                    <li><strong class="text-white">NEWS</strong> — recente waarschuwingen van SafeOnWeb, CCB, NCSC, Fraudehelpdesk…</li>
+                    <li><strong class="text-white">SMS / CALL / WEB / SERVERS</strong> — bron + aantal indicators per type</li>
+                    <li><strong class="text-white">LEARNED</strong> — hoeveel nieuwe patronen er vandaag zijn bijgekomen (URL, telefoon, domein…)</li>
+                    <li><strong class="text-white">STATS</strong> — algemene status</li>
+                </ul>
+            </section>
+
+            <section class="card-glow rounded-2xl p-5 sm:p-8 mb-4 sm:mb-6">
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-4">Bronnen</h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="source-pill">SafeOnWeb (NL + FR)</span>
+                    <span class="source-pill">CCB</span>
+                    <span class="source-pill">NCSC Nederland</span>
+                    <span class="source-pill">Fraudehelpdesk</span>
+                    <span class="source-pill">HaGeZi</span>
+                    <span class="source-pill">OpenPhish</span>
+                    <span class="source-pill">URLHaus</span>
+                    <span class="source-pill">en meer</span>
+                </div>
+            </section>
+
+            <section class="card-glow rounded-2xl p-5 sm:p-8 mb-4 sm:mb-6">
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-3">Dagelijks leren</h2>
+                <p class="text-sg-text text-sm sm:text-base leading-relaxed">
+                    De app haalt verse indicators op, herkent Benelux-relevante patronen en toont in de LEARNED-tegel hoeveel erbij is gekomen. Geen cloud.
+                </p>
+            </section>
+
+            <section class="card-glow rounded-2xl p-5 sm:p-8 mb-4 sm:mb-6">
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-3">Bank-apps</h2>
+                <p class="text-sg-text text-sm sm:text-base leading-relaxed">
+                    Bank-apps blijven gewoon werken. Extra scan pauzeert automatisch wanneer een bank-app op de voorgrond staat.
+                </p>
+            </section>
+
+            <section class="card-glow rounded-2xl p-5 sm:p-8 mb-6 sm:mb-8">
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-3">Inbox</h2>
+                <p class="text-sg-text text-sm sm:text-base leading-relaxed">
+                    Alleen duidelijke fraudeberichten komen in de inbox. Berichten van contacten worden geblokkeerd, tenzij het een sterk scam-patroon is (geld vragen + druk zetten).
+                </p>
+            </section>
+
+            <p class="text-center">
+                <a href="/" class="btn-outline-gold inline-flex items-center gap-2 font-semibold text-sm px-6 py-3 min-h-[44px] rounded-full">← Terug naar homepage</a>
+            </p>
+        </div>
+    </main>
+
+    <footer class="border-t border-sg-border/30 py-5 px-4 sm:px-0 mt-4">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col items-center gap-3">
+            <p class="text-xs sm:text-sm text-sg-text text-center">
+                Beschermd door Odin Pulse · 100% on-device · Geen cloud · Geen account
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 w-full text-sm text-sg-muted text-center sm:text-left">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-sg-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2L4 6v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V6l-8-4z"/></svg>
+                    <span class="font-semibold text-white">OdinGuard</span>
+                </div>
+                <p>© 2026 OdinGuard. Belgisch product — privacy by design.</p>
+            </div>
+            <p class="text-sm text-sg-muted text-center max-w-3xl leading-relaxed">
+                OdinGuard is een product van Tom Van Wesemael · Ondernemingsnummer 1038.070.838 ·
+                <a href="mailto:safeguardodin@gmail.com" class="hover:text-sg-cyan transition-colors">safeguardodin@gmail.com</a>
+            </p>
+            <p class="text-sm text-sg-muted text-center">
+                <a href="juridisch.html" class="hover:text-sg-cyan transition-colors">Juridische info</a>
+                · <a href="/" class="accent hover:underline">← Terug naar homepage</a>
+            </p>
+            <div id="gc-counter" class="text-xs text-sg-muted text-center">
+                Bezoekers: <span id="counter-value">laden…</span>
+                <noscript>Bezoekers: <a href="https://odinguard.goatcounter.com/" class="text-sg-cyan hover:underline">odinguard.goatcounter.com</a></noscript>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        var menuBtn = document.getElementById('menu-btn');
+        var mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', function () {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        (function () {
+            var valueEl = document.getElementById('counter-value');
+            if (!valueEl) return;
+            var attempts = 0;
+            var timer = setInterval(function () {
+                attempts++;
+                if (window.goatcounter && window.goatcounter.visit_count) {
+                    clearInterval(timer);
+                    var widgetHost = document.createElement('span');
+                    widgetHost.id = 'gc-counter-widget';
+                    valueEl.replaceWith(widgetHost);
+                    window.goatcounter.visit_count({
+                        append: '#gc-counter-widget',
+                        path: 'TOTAL',
+                        no_branding: true,
+                        style: 'div { border: none !important; background: transparent !important; box-shadow: none !important; color: #64748b !important; padding: 0 !important; margin: 0 !important; width: auto !important; height: auto !important; min-height: 0 !important; font-size: 0.75rem !important; line-height: 1.25rem !important; } #gcvc-for { display: none !important; } #gcvc-views { font-weight: 600 !important; color: #94a3b8 !important; } #gcvc-by { display: none !important; }'
+                    });
+                    return;
+                }
+                if (attempts > 100) {
+                    clearInterval(timer);
+                    valueEl.textContent = '—';
+                }
+            }, 100);
+        })();
+    </script>
+</body>
+</html>
